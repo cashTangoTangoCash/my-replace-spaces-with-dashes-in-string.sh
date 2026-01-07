@@ -1,0 +1,26 @@
+# dash-it 🚀
+
+A lightweight bash utility to bridge the gap between Firefox's "Save As" behavior and clean, web-friendly filenames.
+
+## The Problem
+When saving a webpage in Firefox (`Ctrl+S`), the default filename often contains spaces. If you save it this way, Firefox creates a companion folder (e.g., `Page Name_files`). If you try to rename the file later in the terminal, the internal links between the `.html` file and the folder break.
+
+## The Solution: The "Dash-It" Workflow
+This script ensures the filename is sanitized **before** you hit save.
+
+1. **In Firefox:** Press `Ctrl+S`. The filename (sans `.html`) is already selected.
+2. **Cut:** Press `Ctrl+X`.
+3. **Sanitize:** Run `dash-it` in your terminal.
+4. **Paste:** Return to Firefox and press `Ctrl+V`.
+
+The script converts spaces to dashes, removes special characters, and lowercases the string, then puts it back on your clipboard.
+
+## Installation
+1. Ensure `xclip` is installed: `sudo pacman -S xclip`
+2. Make the script executable: `chmod +x dash-it.sh`
+3. (Optional) Move to your path: `sudo cp dash-it.sh /usr/local/bin/dash-it`
+
+## Usage
+- **Clipboard Mode:** Just run `./dash-it.sh` (it will grab your `Ctrl+X` text automatically).
+- **Manual Mode:** `./dash-it.sh My Filename With Spaces`
+- **Help:** `./dash-it.sh --help`
